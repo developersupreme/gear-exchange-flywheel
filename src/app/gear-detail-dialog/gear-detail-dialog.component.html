@@ -1,0 +1,65 @@
+<fw-dialog [width]="'medium'" [showClose]="showClose" title="Gear Information">
+    <fw-dialog-content>
+      <fw-card
+        [constrained]=false
+        [focused]=false
+        [disabled]=false
+        [selectable]=false
+      >
+        <fw-card-header title="{{data?.label}}">
+          <fw-chip variant="enabled" color="slate" title="{{availability}}"></fw-chip>
+        </fw-card-header>
+        <fw-card-author 
+          class="author-creds"
+          name="Author: {{data?.author}} &nbsp;&bull;&nbsp; Maintainer: {{data?.maintainer}}"
+          details="Version: {{data?.version}} &nbsp;&bull;&nbsp; Updated: {{data && data['git-commit-created'] | date:'longDate' }}"/>
+        />
+        <fw-card-content>
+          <fw-grid>
+            <fw-grid-item [cols]="12">
+              <fw-chip 
+                *ngFor="let chip of chips"
+                  variant="enabled" 
+                  color="primary" 
+                  [selectable]="false"
+                  [value]="chip"
+                  title="{{ chip['title'] }}"
+                  [style]="{'padding': '3px'}"
+              />
+            </fw-grid-item>
+            <fw-grid-item [cols]="12">
+              <p>
+                  {{data?.description}}
+              </p>
+            </fw-grid-item>
+            <fw-grid-item [cols]="12">
+              <fw-section-heading title="Reference" />
+              <p>
+                  Source: <a href={{data?.source}}>{{data?.source}}</a>
+              </p>
+              <p>
+                  Gear Repository: <a href={{data?.url}}>{{data?.url}}</a>
+              </p>
+              <p *ngIf="data?.['cite']" [innerHTML]="parseCitation(data?.['cite'])"></p>
+            </fw-grid-item>
+            <fw-grid-item [cols]="12">
+              <fw-section-heading title="License" />
+              <p>{{data?.license}}</p>
+            </fw-grid-item>
+            <fw-grid-item [cols]="12">
+              <fw-section-heading title="Installation"/>
+              <p>To install this gear, users with access to a Flywheel instance and have the Developer role can run the following Flywheel CLI command:</p>
+              <div class="cli-install">
+                <pre (click)="selectText($event)">fw-beta gear install -n {{data?.name}}</pre>
+              </div>
+            </fw-grid-item>
+          </fw-grid>
+        </fw-card-content>
+      </fw-card>
+    </fw-dialog-content>
+    <fw-dialog-actions>
+       <fw-button [variant]="'outline'" (click)="action()">
+        <span class="icon-open"></span>&nbsp;Contact Flywheel
+      </fw-button>
+    </fw-dialog-actions>
+  </fw-dialog>

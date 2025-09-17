@@ -1,0 +1,30 @@
+<fw-card
+  class="gear-card-node"
+  [constrained]=false
+  [focused]=false
+  [disabled]=false
+  [selectable]=true
+  (select)="selectGear()"
+>
+  <fw-card-header title="{{gear.label}}">
+    <fw-chip variant="enabled" color="slate" title="{{availability}}"></fw-chip>
+  </fw-card-header>
+  <fw-card-author
+    name="Author: {{gear.author}} &nbsp;&bull;&nbsp; Maintainer: {{gear.maintainer}}"
+    details="Version: {{gear.version}} &nbsp;&bull;&nbsp; Updated: {{gear['git-commit-created'] | date:'longDate' }}"/>
+  />
+  <fw-card-content>
+      <fw-chip 
+      *ngFor="let chip of chips"
+      variant="enabled" 
+      color="primary" 
+      [selectable]="false"
+      [value]="chip"
+      title="{{ chip['title'] }}"
+      [style]="{'padding': '3px'}"
+      />
+    <p class="mg-top">
+        {{gear.description}}
+    </p>
+  </fw-card-content>
+</fw-card>

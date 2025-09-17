@@ -1,0 +1,29 @@
+<div>
+    <fw-grid>
+        <fw-grid-item [cols]="10">
+            <div 
+                class="vision-h2"
+                style
+            >{{gears?.length}} Results</div>
+        </fw-grid-item>
+        <fw-grid-item 
+            *ngIf="(gears ?? []).length < totalGears"
+            [cols]="2">
+            <fw-button 
+                [variant]="'ghost'"
+                (click)="clearFilters()"
+                class="vision-h1"
+            >See All ({{totalGears}})</fw-button>
+        </fw-grid-item>
+        <fw-grid-item
+            *ngFor="let gear of gears" 
+            [cols]="12"
+        >
+            <app-gear-card 
+                [gear]="gear"
+                [style]="{'padding-top': '1rem', 'padding-bottom': '1rem'}"
+                (gearSelected)="gearSelected($event)"
+            />
+        </fw-grid-item>
+    </fw-grid>
+</div>

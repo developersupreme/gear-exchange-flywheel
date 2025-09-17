@@ -1,0 +1,10 @@
+/* You can add global styles to this file, and also import other style files */
+@use '@flywheel-io/vision' as vision;
+
+@include vision.icons; // adds the icon font face and glyph classes
+@include vision.colors; // defines the colors vision relies on
+
+// optional inclusions
+@include vision.mat-theme; // uses the vision angular material theme
+@include vision.global-typography; // adds global styles for text elements
+@import '@angular/cdk/overlay-prebuilt.css';

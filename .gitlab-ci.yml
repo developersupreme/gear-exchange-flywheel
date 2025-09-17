@@ -1,0 +1,24 @@
+variables:
+  APP_BUILD_CONTEXT: dist
+stages:
+  - test
+  - build
+  - deploy
+include:
+  - project: 'flywheel-io/product/frontend/viewers/base'
+    ref: master
+    file: 'deploy.yml'
+  - project: 'flywheel-io/infrastructure/ci-templates'
+    ref: master
+    file: 'security-scans.yml'
+build:
+  stage: build
+  image: node:20
+  script:
+    - npm install
+    - npm run build
+  artifacts:
+    expire_in: 1 hour
+    paths:
+      - dist/
+

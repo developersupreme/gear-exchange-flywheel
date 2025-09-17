@@ -1,0 +1,18 @@
+fw-card {
+    &.selectable {
+        cursor: pointer;
+    
+        &:hover:not(.disabled) {
+          background: #E8EFFE;
+        }
+    }
+}
+
+:host fw-card-author .author-text{
+  margin-left: 0px
+}
+.mg-top{margin-top: 19px;}
+
+fw-card-content{
+  margin-top: 10px;
+}

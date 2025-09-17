@@ -1,0 +1,21 @@
+<div id="main">
+  <fw-grid>
+    <fw-grid-item [cols]="12">
+      <app-search-bar
+        (searchChange)="onFilterChange($event)"
+      />
+    </fw-grid-item>
+    <fw-grid-item [cols]="12" [lg]="3">
+      <app-gear-filter
+        (filterChange)="onFilterChange($event)"
+      />
+    </fw-grid-item>
+    <fw-grid-item  [cols]="12" [lg]="9">
+      <app-gear-card-list
+        [gears]="gears"
+        (resetFilter)="clearFilters()"
+        (gearSelectedEvent)="openDialog($event)"
+      />
+    </fw-grid-item>
+  </fw-grid>
+</div>

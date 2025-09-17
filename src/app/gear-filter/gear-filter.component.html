@@ -1,0 +1,42 @@
+<cdk-accordion multi>
+  <cdk-accordion-item
+    *ngFor="let category of availableFilters; let $index = index;"
+    #accordionItem="cdkAccordionItem"
+    expanded>
+    <div [attr.id]="'gears-filter-accordion-header-' + $index" class="accordion-header">
+      <span test-id="filter-category-label">{{ category.label }}</span>
+      <span
+        test-id="filter-category-toggle"
+        (click)="accordionItem.toggle()"
+        class="icon icon-chevron-{{ accordionItem.expanded ? 'up' : 'down' }}"
+        role="button"
+        tabindex="0"
+        [attr.id]="'gears-filter-accordion-button-' + $index"
+        [attr.aria-expanded]="accordionItem.expanded"
+        [attr.aria-controls]="'gears-filter-accordion-body-' + $index">
+      </span>
+    </div>
+    <div
+      class="accordion-body"
+      role="region"
+      [style.display]="accordionItem.expanded ? '' : 'none'"
+      [attr.id]="'gears-filter-accordion-body-' + $index"
+      [attr.aria-labelledby]="'gears-filter-accordion-header-' + $index">
+      <mat-chip-listbox>
+        <fw-chip
+          *ngFor="let chip of category.values"
+          variant="enabled"
+          color="primary"
+          [selectable]="true"
+          [value]="chip"
+          title="{{ chip }}"
+          [selected]="isFilterEnabled(category.key, chip)"
+          (select)="toggleFilter(category, chip)"
+          [style]="{'padding': '3px'}"
+        />
+      </mat-chip-listbox>
+    </div>
+  </cdk-accordion-item>
+</cdk-accordion>
+    
+  

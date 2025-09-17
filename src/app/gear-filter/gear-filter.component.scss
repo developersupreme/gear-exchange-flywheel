@@ -1,0 +1,75 @@
+:host {
+    display: block;
+  }
+  
+  cdk-accordion {
+    display: block;
+    border: 1px solid var(--separations-base);
+    background-color: var(--card-background);
+    border-radius: 8px;
+  }
+  
+  cdk-accordion-item {
+    display: block;
+  
+    &:not(:last-child) {
+      border-bottom: 1px solid var(--separations-base);
+    }
+  
+    .accordion-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px;
+      font-size: 16px;
+      color: var(--typography-base);
+      font-weight: 500;
+  
+      .icon {
+        font-size: 24px;
+      }
+    }
+  
+    .accordion-body {
+      padding: 0 16px 16px;
+    }
+  }
+  
+  mat-chip.mat-chip {
+    margin: 4px 2px;
+    background-color: transparent;
+    border: 1px solid var(--primary-border);
+    color: var(--primary-base);
+    display: inline-flex;
+    gap: 3px;
+    overflow: hidden;
+  
+    span:first-of-type {
+      color: var(--primary-base);
+    }
+  
+    span:last-of-type {
+      color: var(--typography-muted);
+    }
+  
+    &:hover::after, &:hover::before {
+      background-color: var(--primary-hover);
+    }
+  
+    &:hover, &:focus {
+      background-color: var(--primary-hover);
+      color: var(--primary-base);
+      transition: none;
+    }
+  
+    &:focus::after {
+      background: none;
+    }
+  
+    &.selected {
+      background-color: var(--primary-base);
+      color: var(--typography-contrast);
+    }
+  
+  }
+  
